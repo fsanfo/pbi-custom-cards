@@ -1,46 +1,48 @@
-# Dashboard com Barras Arredondadas no Power BI
+# pbi-custom-cards
 
-Este repositório explora como criar um visual de **barra com cantos arredondados** no Power BI usando apenas recursos nativos. O objetivo é dar ao seu relatório uma aparência mais moderna, semelhante a um app, sem recorrer a SVGs, HTML ou código complexo.
+Este repositório contém um projeto destinado a criar cartões KPI customizados para o Power BI com foco em inteligência temporal e análise de linha do tempo.
 
-## Por que design importa
+## Descrição
 
-Um dashboard não precisa parecer um padrão genérico para cumprir sua função. Uma interface limpa, com elementos arredondados e cores aplicadas estrategicamente, diminui a carga cognitiva e ajuda gestores a tomar decisões em segundos. O grande obstáculo? O Power BI não oferece barras com cantos arredondados por padrão.
+O objetivo principal é fornecer componentes visuais (cards) que permitam aos usuários visualizar métricas de desempenho (KPIs) com recursos avançados de análise temporal. As funcionalidades incluem:
 
-## Técnica apresentada
+- Indicadores de tendências ao longo do tempo
+- Comparações entre anos (YoY)
+- Visualização de evolução histórica com marcadores de eventos
+- Suporte a filtros de data e segmentação por intervalo
 
-A solução demonstrada aqui é:
+## Estrutura do Projeto
 
-1. **100 % nativa e performática** – nada de SVG, nada de HTML.
-2. **No-code friendly** – qualquer pessoa, desde iniciante até sênior, pode aplicar.
-3. **Leve** – não impacta o tempo de carregamento nem a manutenção do relatório.
+```
+data/                # Dados de exemplo e geração
+    dados_vendas.csv  # Exemplo de dados de vendas para teste
+    gen_data.py       # Script para gerar dados de demonstração
+```
 
+A lógica principal para cartões customizados deve ser implementada em arquivos adicionais conforme necessário (não incluídos neste repositório inicialmente).
 
-## O que você encontrará neste projeto
+## Requisitos
 
-🔖 **Capa**: Exemplo final que comprova que design premium é possível com recursos padrão do Power BI.
+- Python 3.8+ (para geração de dados e testes)
+- Power BI Desktop (ou serviço) para desenvolvimento/visualização de cartões
 
-🔖 **Passo 1 – Cálculos Visuais**: uso da funcionalidade de Visual Calculations e das funções `EXPANDALL` e `MAXX` para criar limites dinâmicos que estruturam as barras.
+## Como Usar
 
-🔖 **Passo 2 – Error Bars**: o truque central: usamos as Barras de Erro para simular o corpo do gráfico, com marcadores que geram os cantos redondeados.
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/usuario/pbi-custom-cards.git
+   cd pbi-custom-cards
+   ```
+2. (Opcional) Gere dados de exemplo:
+   ```bash
+   python data/gen_data.py
+   ```
+3. Abra o Power BI Desktop e importe ou desenvolva os cartões customizados usando os dados em `data/dados_vendas.csv`.
 
-🔖 **Passo 3 – Finalização**: configuração de rótulos e elementos dinâmicos para exibir metas, variações e anotações sem poluir o visual.
+## Contribuindo
 
+Sinta-se à vontade para abrir issues, enviar pull requests ou sugerir melhorias. Explique claramente o problema ou a funcionalidade proposta com exemplos.
 
-## Vantagens desta técnica
+## Licença
 
-* Fácil de replicar por desenvolvedores de todos os níveis.
-* Não exige scripts adicionais ou recursos externos.
-* Permite manter o relatório rápido e de fácil manutenção.
-
-
-## Próximos passos e dicas avançadas
-
-:
-
-- 🔎 **Acessibilidade**: sempre valide o contraste das cores para usuários daltônicos.
-- 🧩 **Tooltips inteligentes**: inclua explicações dos cálculos por trás das metas para maior transparência.
-
-
----
-
-O design do dashboard é tão importante quanto os dados que ele mostra. Aproveite este repositório como ponto de partida para levar seus relatórios no Power BI a outro nível de sofisticação—sem complicações.
+Este projeto está licenciado sob a [MIT License](LICENSE).
