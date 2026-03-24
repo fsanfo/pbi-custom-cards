@@ -11,6 +11,34 @@ O objetivo principal é fornecer componentes visuais (cards) que permitam aos us
 - Visualização de evolução histórica com marcadores de eventos
 - Suporte a filtros de data e segmentação por intervalo
 
+## Cartões Disponíveis
+
+### Generic YoY KPI Card
+
+Cartões para comparação de inteligência temporal ano a ano, contendo linha do tempo com indicadores visuais das variações.
+
+### Kurt Buhler's KPI Card — KPI Card com Média Móvel
+
+Recriação de um cartão KPI que resolve distorções causadas por padrões de dia da semana em comparações de vendas, combinando duas abordagens analíticas.
+
+**Problema resolvido:**
+Comparações diretas entre períodos podem ser enganosas quando o negócio possui padrões semanais fortes (ex.: vendas maiores nos fins de semana).
+
+**Solução:**
+- Média móvel de 5 dias aplicada aos dados do período atual
+- Média equivalente do período anterior (MTD LY) como linha de base
+- Essa combinação reduz distorções analíticas e melhora a visualização de tendências
+
+**Métricas implementadas:** MTD, MTD LY, GAP e GAP%
+
+**Elementos visuais:**
+- Destaque do GAP no gráfico complementar
+- Ajustes no eixo Y para anotações
+- Legenda criada com fórmulas DAX em SVG
+- Rótulo "LAST 30 DAYS"
+
+> Inspirado no post original de Kurt Buhler.
+
 ## Estrutura do Projeto
 
 ```
@@ -25,6 +53,7 @@ A lógica principal para cartões customizados deve ser implementada em arquivos
 
 - Python 3.8+ (para geração de dados e testes)
 - Power BI Desktop (ou serviço) para desenvolvimento/visualização de cartões
+- DaxLib.FormatString - para formatação de grandezas no padrão KMB - https://daxlib.org/package/DaxLib.FormatString/
 
 ## Como Usar
 
